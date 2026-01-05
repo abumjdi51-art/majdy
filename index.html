@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجدي مخارش | تصميم مواقع ويب</title>
+<meta name="description" content="تصميم مواقع ويب سريعة ومتجاوبة تركز على البيع والتواصل المباشر">
+<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+
+<style>
+    
+:root{
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #10b981;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"]{
+    --bg: #0f172a;
+    --card: #020617;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #22c55e;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+
+*{
+    box-sizing:border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    transition: all 0.3s ease;
+}
+body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+}
+h1,h2,h3,h4{
+    margin:0;
+    line-height: 1.3;
+}
+p{
+    color: var(--muted);
+    margin: 0 0 15px 0;
+}
+a{
+    color: var(--primary);
+    text-decoration:none;
+}
+
+
+.hero{
+    text-align:center;
+    margin-bottom:60px;
+    padding-top: 40px;
+}
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+    background: linear-gradient(90deg, var(--primary), #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero p{
+    font-size:20px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+.cta{
+    margin-top:35px;
+}
+.cta a{
+    background: var(--primary);
+    color:#000;
+    padding:16px 32px;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+.cta a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+
+.section-title{
+    font-size:28px;
+    margin-bottom:30px;
+    border-right:5px solid var(--primary);
+    padding-right:15px;
+    position: relative;
+}
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+    margin-bottom: 40px;
+}
+.card{
+    background: var(--card);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px var(--shadow);
+    border: 1px solid rgba(255,255,255,0.1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px var(--shadow);
+}
+.card h3{
+    margin-bottom:12px;
+    color: var(--text);
+}
+.card p{
+    color: var(--muted);
+    flex-grow: 1;
+}
+.card a{
+    display:inline-flex;
+    align-items: center;
+    margin-top:15px;
+    color: var(--primary);
+    font-weight:bold;
+    gap: 8px;
+}
+.card a:hover {
+    gap: 12px;
+}
+
+
+.features{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:25px;
+}
+.feature{
+    background: var(--card);
+    padding:25px;
+    border-radius:15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+.feature:hover {
+    transform: translateY(-5px);
+}
+.feature h4{
+    margin-top:0;
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+.stat-item {
+    text-align: center;
+}
+.stat-number {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--primary);
+    display: block;
+    line-height: 1;
+}
+.stat-label {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+.contact{
+    text-align:center;
+    margin-top:80px;
+    padding: 40px;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow);
+}
+.contact p{
+    color: var(--muted);
+    font-size:20px;
+    margin-bottom: 25px;
+}
+.contact a{
+    display:inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top:20px;
+    background:#25D366;
+    color:#000;
+    padding:18px 35px;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+    text-decoration:none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+.contact a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+
+.contact-form {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+    max-width: 500px;
+    margin: 40px auto 0;
+}
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid var(--muted);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    width: 100%;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+.contact-form button {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+
+footer{
+    text-align:center;
+    margin-top:80px;
+    color: var(--muted);
+    font-size:15px;
+    padding: 30px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+#themeToggle, #githubLink {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    background: var(--primary);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+#githubLink {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    left: auto;
+    text-decoration: none;
+    background: #333;
+    color: white;
+}
+#themeToggle:hover, #githubLink:hover {
+    transform: scale(1.1);
+}
+
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+    
+    .hero p {
+        font-size: 18px;
+    }
+    
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .controls {
+        top: 15px;
+        left: 15px;
+    }
+    
+    #githubLink {
+        top: 15px;
+        right: 15px;
+    }
+    
+    .projects {
+        grid-template-columns: 1fr;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats {
+        gap: 30px;
+    }
+    
+    .stat-number {
+        font-size: 36px;
+    }
+    
+    .contact {
+        padding: 25px 15px;
+    }
+    
+    .cta a, .contact a {
+        padding: 14px 25px;
+        font-size: 16px;
+    }
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero, .card, .feature, .contact {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+
+<div class="controls">
+    <button id="themeToggle" aria-label="تبديل الوضع">🌙</button>
+</div>
+
+
+<div class="container">
+
+    
+    <div class="hero">
+        <h1>أصمم مواقع ويب تبيع عنك</h1>
+        <p>مواقع سريعة، بسيطة، وجذابة تعمل على كل الأجهزة مع رابط مباشر للواتساب</p>
+        <div class="stats">
+            <div class="stat-item">
+                
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">48</span>
+                <span class="stat-label">ساعة تسليم</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">رضا عملاء</span>
+            </div>
+        </div>
+       
+    </div>
+
+   
+    <h2 class="section-title">نماذج أعمالي</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>موقع محل تجاري</h3>
+            <p>صفحة احترافية لعرض المنتجات والخدمات مع نظام حجز مواعيد وتواصل فوري عبر واتساب.</p>
+            <a href="https://abumjdi51-art.github.io/commercial-store/" target="_blank" class="project-link">مشاهدة الموقع →</a>
+        </div>
+
+        <div class="card">
+            <h3>موقع شخصي</h3>
+            <p>تعريف احترافي بالمهارات والخبرات مع معرض أعمال سابق ونموذج تواصل سريع.</p>
+            <a href="https://example2.github.io" target="_blank" class="project-link">مشاهدة الموقع →</a>
+        </div>
+
+        <div class="card">
+            <h3>موقع خدمة</h3>
+            <p>موقع متكامل يركز على جذب العملاء وتقديم الخدمات مع دفع إلكتروني وتواصل مباشر.</p>
+            <a href="https://abumjdi51-art.github.io/-alrahma/" target="_blank" class="project-link">مشاهدة الموقع →</a>
+        </div>
+    </div>
+
+   
+    <h2 class="section-title">لماذا تختارني؟</h2>
+    <div class="features">
+        <div class="feature">
+            <h4>⚡ سرعة عالية</h4>
+            <p>مواقع محسنة تفتح في أقل من ثانيتين، مع أفضل ممارسات الأداء وتحسين SEO.</p>
+        </div>
+        <div class="feature">
+            <h4>📱 متجاوب تماماً</h4>
+            <p>تصميم يتكيف مع جميع الشاشات من الجوال إلى اللابتوب والشاشات الكبيرة.</p>
+        </div>
+        <div class="feature">
+            <h4>🎯 يركز على البيع</h4>
+            <p>تصميم مقنع يقود الزائر نحو اتخاذ قرار الشراء أو التواصل.</p>
+        </div>
+        <div class="feature">
+            <h4>💬 دعم فوري</h4>
+            <p>دعم وتعديلات بعد التسليم مع ضمان جودة عالية وأداء مستمر.</p>
+        </div>
+        
+    </div>
+
+   
+    <div class="contact">
+        <p>جاهز أنفذ لك موقع احترافي خلال 48 ساعة وبسعر مناسب</p>
+        <a href="https://wa.me/779276241" target="_blank" id="whatsappContact">
+            <span>💬</span>
+            راسلني على واتساب
+        </a>
+        
+        <div class="contact-form">
+            <input type="text" id="clientName" placeholder="اسمك الكريم" required>
+            <textarea id="clientMessage" placeholder="ماذا تريد أن تنفذ؟" rows="4" required></textarea>
+            <button onclick="sendToWhatsApp()">إرسال للواتساب</button>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 – مجدي مخارش | جميع الحقوق محفوظة
+    </footer>
+
+</div>
+
+
+<script>
+
+const whatsappNumber = "779276241";
+const whatsappMessage = "مرحباً، أريد موقع ويب!";
+
+
+document.querySelectorAll('#whatsappCTA, #whatsappContact').forEach(link => {
+    link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+});
+
+
+const toggle = document.getElementById("themeToggle");
+const currentTheme = localStorage.getItem("theme");
+
+
+if(currentTheme){
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    toggle.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+} else {
+    if(window.matchMedia("(prefers-color-scheme: dark)").matches){
+        document.documentElement.setAttribute("data-theme","dark");
+        toggle.textContent = "☀️";
+    }
+}
+
+
+toggle.addEventListener("click", ()=>{
+    let theme = document.documentElement.getAttribute("data-theme");
+    if(theme === "dark"){
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("theme","light");
+        toggle.textContent = "🌙";
+    }else{
+        document.documentElement.setAttribute("data-theme","dark");
+        localStorage.setItem("theme","dark");
+        toggle.textContent = "☀️";
+    }
+});
+
+
+let count = 0;
+const target = 50;
+const counterElement = document.getElementById('projectCount');
+const counter = setInterval(() => {
+    count++;
+    counterElement.textContent = count;
+    if(count >= target) clearInterval(counter);
+}, 40);
+
+
+document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+    link.addEventListener('click', () => {
+        const clicks = parseInt(localStorage.getItem('whatsapp_clicks') || 0) + 1;
+        localStorage.setItem('whatsapp_clicks', clicks);
+        console.log(`إجمالي نقرات واتساب: ${clicks}`);
+    });
+});
+
+
+
+function sendToWhatsApp() {
+    const name = document.getElementById('clientName').value;
+    const message = document.getElementById('clientMessage').value;
+    
+    if(!name || !message) {
+        alert('الرجاء ملء جميع الحقول');
+        return;
+    }
+    
+    const text = `مرحباً، أنا ${name}\n${message}`;
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    
+    
+    localStorage.setItem('form_submissions', 
+        parseInt(localStorage.getItem('form_submissions') || 0) + 1
+    );
+    
+    window.open(whatsappURL, '_blank');
+    
+    
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientMessage').value = '';
+}
+
+
+window.addEventListener('load', () => {
+    const pageViews = parseInt(localStorage.getItem('page_views') || 0) + 1;
+    localStorage.setItem('page_views', pageViews);
+    console.log(`عدد زيارات الصفحة: ${pageViews}`);
+});
+</script>
+
+</body>
+</html>
